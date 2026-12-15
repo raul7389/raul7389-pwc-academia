@@ -352,7 +352,11 @@ function route(hash, tab){
   if(!d){ home(); return; }
   dayView(d, tab || qtab || (d.exam ? 'quiz' : 'guide'));
 }
-window.route = (s, tab) => { if(tab){ location.hash = s + '?tab=' + tab; route(s,tab); } else { location.hash = s; route(s); } };
+window.route = (s, tab) => {
+  const newHash = tab ? (s + '?tab=' + tab) : s;
+  if(location.hash.replace(/^#/, '') === newHash){ route(newHash); }
+  else { location.hash = newHash; }
+};
 window.setLang = setLang;
 
 window.addEventListener('hashchange', () => route());
