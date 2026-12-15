@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f4fd8"/>
+      <stop offset="100%" stop-color="#0b1e4a"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef2fb"/>
+      <stop offset="100%" stop-color="#c9d6f5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background (fills full canvas; iOS/Android apply their own mask) -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+
+  <!-- subtle corner glow -->
+  <circle cx="256" cy="180" r="230" fill="#ffffff" opacity="0.045"/>
+
+  <!-- shield -->
+  <g transform="translate(256,246)">
+    <path d="M0,-150 L118,-104 L118,10 C118,96 62,156 0,182 C-62,156 -118,96 -118,10 L-118,-104 Z"
+          fill="url(#shieldFill)" stroke="#ffffff" stroke-width="6" stroke-opacity="0.5"/>
+
+    <!-- gate valve / well-control glyph -->
+    <g stroke="#13306e" stroke-width="14" stroke-linecap="round" fill="none">
+      <!-- vertical stack (wellbore/BOP stack) -->
+      <line x1="0" y1="-78" x2="0" y2="92"/>
+      <!-- valve body -->
+      <rect x="-54" y="-24" width="108" height="48" rx="10" fill="#13306e" stroke="none"/>
+      <!-- side outlet -->
+      <line x1="54" y1="0" x2="92" y2="0"/>
+      <line x1="-54" y1="0" x2="-92" y2="0"/>
+      <!-- handwheel -->
+      <circle cx="0" cy="-104" r="26" fill="none" stroke="#13306e" stroke-width="12"/>
+      <line x1="0" y1="-130" x2="0" y2="-78"/>
+    </g>
+    <!-- gauge dot accent -->
+    <circle cx="0" cy="0" r="9" fill="#f2b705"/>
+  </g>
+
+  <!-- PWC wordmark -->
+  <text x="256" y="430" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif"
+        font-size="92" font-weight="900" fill="#ffffff" letter-spacing="6">PWC</text>
+</svg>
